@@ -37,8 +37,8 @@ const renderPortal = (output = '', error = '', currentPayload = '') => {
     .badges { display: flex; gap: 10px; font-size: 12px; }
     .badge { background: #1e293b; border: 1px solid #334155; padding: 4px 10px; border-radius: 999px; color: #94a3b8; }
     .badge.ok { border-color: #059669; color: #34d399; }
-    .container { max-width: 1050px; margin: 32px auto; padding: 0 20px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
-    .panel { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 22px; }
+    .container { max-width: 1050px; margin: 32px auto; padding: 0 20px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; }
+    .panel { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 22px; min-width: 0; }
     h2 { font-size: 16px; margin-bottom: 6px; color: #f8fafc; }
     p.sub { font-size: 13px; color: #94a3b8; margin-bottom: 16px; }
     .presets { display: flex; gap: 8px; margin-bottom: 12px; }
@@ -47,8 +47,7 @@ const renderPortal = (output = '', error = '', currentPayload = '') => {
     textarea { width: 100%; height: 220px; background: #090d16; color: #38bdf8; border: 1px solid #334155; border-radius: 8px; padding: 14px; font-family: 'Cascadia Code', monospace; font-size: 13px; resize: vertical; }
     .btn-primary { background: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 14px; width: 100%; }
     .btn-primary:hover { background: #1d4ed8; }
-    pre { background: #090d16; border: 1px solid #1f2937; padding: 14px; border-radius: 8px; font-family: 'Cascadia Code', monospace; font-size: 12.5px; overflow-x: auto; white-space: pre-wrap; color: #a7f3d0; min-height: 220px; }
-    pre.err { border-color: #991b1b; color: #fca5a5; }
+    pre { background: #090d16; border: 1px solid #1f2937; padding: 14px; border-radius: 8px; font-family: 'Cascadia Code', monospace; font-size: 12.5px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; color: #a7f3d0; min-height: 220px; }    pre.err { border-color: #991b1b; color: #fca5a5; }
     footer { text-align: center; color: #475569; font-size: 12px; margin-top: 40px; }
   </style>
 </head>
