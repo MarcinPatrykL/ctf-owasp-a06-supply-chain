@@ -1,0 +1,14 @@
+{
+  "name": "agh-profile-importer-ctf",
+  "version": "1.0.0",
+  "description": "Zadanie CTF - OWASP A06:2021 Vulnerable and Outdated Components",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "lodash": "4.17.15",
+    "node-serialize": "0.0.4"
+  }
+}
