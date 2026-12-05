@@ -17,7 +17,7 @@ jobs:
           node-version: '20'
 
       - name: Generowanie SBOM (CycloneDX)
-        run: npm sbom --sbom-format cyclonedx > sbom-ci.json
+        run: npm sbom --package-lock-only --sbom-format cyclonedx > sbom-ci.json
 
       - name: Skan podatności SCA (npm audit)
         run: npm audit --audit-level=high
