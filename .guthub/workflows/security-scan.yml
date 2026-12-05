@@ -1,0 +1,23 @@
+name: SCA Security Audit (OWASP A06)
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie kodu repozytorium
+        uses: actions/checkout@v4
+
+      - name: Konfiguracja Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generowanie SBOM (CycloneDX)
+        run: npm sbom --sbom-format cyclonedx > sbom-ci.json
+
+      - name: Skan podatności SCA (npm audit)
+        run: npm audit --audit-level=high
